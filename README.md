@@ -11,6 +11,18 @@ The player explores a small dungeon, collects all coins, avoids traps, and escap
 - Move: `WASD` or arrow keys
 - Restart: `R`
 
+## Download and Play
+
+For players who do not want to open the Unity project:
+
+1. Go to this repository on GitHub.
+2. Open the `Release` folder.
+3. Download `DungeonCoinEscape-Windows.zip`.
+4. Extract the ZIP file.
+5. Run `DungeonCoinEscape.exe`.
+
+If Windows shows a security warning for an unsigned student project build, choose "More info" and then "Run anyway" only if you trust the downloaded repository source.
+
 ## Features
 
 - 2D top-down player movement
@@ -71,3 +83,5 @@ Codex and ChatGPT assisted with:
 The repository should include source files such as `Assets/`, `Packages/`, `ProjectSettings/`, `.gitignore`, and this `README.md`.
 
 Generated Unity folders such as `Library/`, `Temp/`, `Obj/`, `Build/`, `Builds/`, `Logs/`, and `UserSettings/` should not be uploaded.
+
+The playable Windows ZIP is stored in `Release/DungeonCoinEscape-Windows.zip`.
