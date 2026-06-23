@@ -181,7 +181,7 @@ public static class DungeonCoinEscapeMvpBuilder
         }
 
         tile.sprite = sprite;
-        tile.colliderType = hasCollider ? Tile.ColliderType.Sprite : Tile.ColliderType.None;
+        tile.colliderType = hasCollider ? Tile.ColliderType.Grid : Tile.ColliderType.None;
         EditorUtility.SetDirty(tile);
         return tile;
     }
