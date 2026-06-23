@@ -123,6 +123,7 @@ public static class DungeonCoinEscapeMvpBuilder
 
         Tilemap floorMap = CreateTilemap("FloorTilemap", gridObject.transform, 0, false);
         Tilemap wallMap = CreateTilemap("WallTilemap", gridObject.transform, 1, true);
+        HashSet<Vector3Int> wallCells = new HashSet<Vector3Int>();
 
         for (int x = -config.HalfWidth; x <= config.HalfWidth; x++)
         {
@@ -134,20 +135,27 @@ public static class DungeonCoinEscapeMvpBuilder
 
         for (int x = -config.HalfWidth - 1; x <= config.HalfWidth + 1; x++)
         {
-            wallMap.SetTile(new Vector3Int(x, -config.HalfHeight - 1, 0), wallTile);
-            wallMap.SetTile(new Vector3Int(x, config.HalfHeight + 1, 0), wallTile);
+            wallCells.Add(new Vector3Int(x, -config.HalfHeight - 1, 0));
+            wallCells.Add(new Vector3Int(x, config.HalfHeight + 1, 0));
         }
 
         for (int y = -config.HalfHeight; y <= config.HalfHeight; y++)
         {
-            wallMap.SetTile(new Vector3Int(-config.HalfWidth - 1, y, 0), wallTile);
-            wallMap.SetTile(new Vector3Int(config.HalfWidth + 1, y, 0), wallTile);
+            wallCells.Add(new Vector3Int(-config.HalfWidth - 1, y, 0));
+            wallCells.Add(new Vector3Int(config.HalfWidth + 1, y, 0));
         }
 
         foreach (Vector3Int position in config.WallPositions)
         {
+            wallCells.Add(position);
+        }
+
+        foreach (Vector3Int position in wallCells)
+        {
             wallMap.SetTile(position, wallTile);
         }
+
+        CreateWallBlockers(parent, wallMap, wallCells);
     }
 
     private static Tilemap CreateTilemap(string name, Transform parent, int sortingOrder, bool addCollision)
@@ -164,10 +172,27 @@ public static class DungeonCoinEscapeMvpBuilder
             body.bodyType = RigidbodyType2D.Static;
             TilemapCollider2D collider = tilemapObject.AddComponent<TilemapCollider2D>();
             collider.usedByComposite = true;
-            tilemapObject.AddComponent<CompositeCollider2D>();
+            collider.extrusionFactor = 0.05f;
+            CompositeCollider2D composite = tilemapObject.AddComponent<CompositeCollider2D>();
+            composite.geometryType = CompositeCollider2D.GeometryType.Polygons;
         }
 
         return tilemap;
+    }
+
+    private static void CreateWallBlockers(Transform parent, Tilemap wallMap, IEnumerable<Vector3Int> wallCells)
+    {
+        GameObject blockerRoot = new GameObject("WallCollision");
+        blockerRoot.transform.SetParent(parent);
+
+        foreach (Vector3Int cell in wallCells)
+        {
+            GameObject blocker = new GameObject("WallBlocker");
+            blocker.transform.SetParent(blockerRoot.transform);
+            blocker.transform.position = wallMap.GetCellCenterWorld(cell);
+            BoxCollider2D collider = blocker.AddComponent<BoxCollider2D>();
+            collider.size = Vector2.one;
+        }
     }
 
     private static Tile CreateTileAsset(string name, Sprite sprite, bool hasCollider)

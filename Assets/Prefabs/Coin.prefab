@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6060266788951149046}
   - component: {fileID: 2012068677340182858}
   - component: {fileID: 4554314595546532503}
-  - component: {fileID: 990021509105407308}
+  - component: {fileID: 5764502653285620131}
   m_Layer: 0
   m_Name: Coin
   m_TagString: Untagged
@@ -130,7 +130,7 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.4375
---- !u!114 &990021509105407308
+--- !u!114 &5764502653285620131
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
