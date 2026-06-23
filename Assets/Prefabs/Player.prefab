@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 7268078147422213298}
   - component: {fileID: 970541849778536280}
   - component: {fileID: 2077613331130853821}
-  - component: {fileID: 8266344751768413512}
-  - component: {fileID: 6803655679661138201}
+  - component: {fileID: 3497780373255413513}
+  - component: {fileID: 8182336621943330130}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -141,7 +141,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 0.9375}
   m_EdgeRadius: 0
---- !u!50 &8266344751768413512
+--- !u!50 &3497780373255413513
 Rigidbody2D:
   serializedVersion: 5
   m_ObjectHideFlags: 0
@@ -168,7 +168,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!114 &6803655679661138201
+--- !u!114 &8182336621943330130
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

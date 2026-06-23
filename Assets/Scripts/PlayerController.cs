@@ -35,7 +35,7 @@ public class PlayerController : MonoBehaviour
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null)
         {
-            return Vector2.zero;
+            return ReadLegacyMoveInput();
         }
 
         float x = 0f;
@@ -62,6 +62,39 @@ public class PlayerController : MonoBehaviour
         }
 
         Vector2 input = new Vector2(x, y);
+        if (input == Vector2.zero)
+        {
+            input = ReadLegacyMoveInput();
+        }
+
         return input.sqrMagnitude > 1f ? input.normalized : input;
+    }
+
+    private static Vector2 ReadLegacyMoveInput()
+    {
+        float x = 0f;
+        float y = 0f;
+
+        if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
+        {
+            x -= 1f;
+        }
+
+        if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
+        {
+            x += 1f;
+        }
+
+        if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow))
+        {
+            y -= 1f;
+        }
+
+        if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow))
+        {
+            y += 1f;
+        }
+
+        return new Vector2(x, y);
     }
 }

@@ -9,6 +9,8 @@ This Unity project contains the MVP scripts for a 2D top-down collection game:
 - Exit opens after all coins are collected
 - You Win / Game Over state
 - Press R to restart
+- Press N to move to the next level after clearing a level
+- Press Q or Esc to quit
 
 ## Generate the playable MVP scene
 
@@ -16,11 +18,11 @@ Unity batchmode could not complete in this environment because the Unity Licensi
 
 1. Open this project in Unity.
 2. Wait for scripts to compile.
-3. Click `Dungeon Coin Escape > Build MVP Scene`.
-4. Open `Assets/Scenes/DungeonMVP.unity`.
+3. Click `Dungeon Coin Escape > Build All Levels`.
+4. Open `Assets/Scenes/DungeonLevel1.unity`.
 5. Press Play.
 
-The generated scene now uses a Unity Tilemap for the floor and walls, plus CC0 source assets from Kenney and OpenGameArt when those files are present. A few simple generated placeholder sprites remain for MVP-only objects such as coins, spikes, and the exit door.
+The generated levels now use a Unity Tilemap for the floor and walls, plus CC0 source assets from Kenney and OpenGameArt when those files are present. A few simple generated placeholder sprites remain for MVP-only objects such as coins, spikes, and the exit door.
 
 ## Asset licensing note
 

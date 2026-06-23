@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6460513864028191521}
   - component: {fileID: 2589993140151786792}
   - component: {fileID: 8797820855984846053}
-  - component: {fileID: 3769484943922940780}
+  - component: {fileID: 831155681886203305}
   m_Layer: 0
   m_Name: ExitDoor
   m_TagString: Untagged
@@ -140,7 +140,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &3769484943922940780
+--- !u!114 &831155681886203305
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

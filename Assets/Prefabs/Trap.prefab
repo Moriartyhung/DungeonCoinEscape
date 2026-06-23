@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1787246813065386813}
   - component: {fileID: 4324436274483469206}
   - component: {fileID: 5639446541640319942}
-  - component: {fileID: 3225807884297113856}
+  - component: {fileID: 4777837240635993784}
   m_Layer: 0
   m_Name: Trap
   m_TagString: Untagged
@@ -140,7 +140,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.875, y: 0.875}
   m_EdgeRadius: 0
---- !u!114 &3225807884297113856
+--- !u!114 &4777837240635993784
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

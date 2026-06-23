@@ -4,12 +4,14 @@ Dungeon Coin Escape is a Unity 2D top-down dungeon collection game created as a 
 
 ## Game Overview
 
-The player explores a small dungeon, collects all coins, avoids traps, and escapes through the exit door. The exit starts closed and opens only after the required number of coins has been collected. If the player's HP reaches zero, the game ends with a Game Over state.
+The player explores five dungeon levels, collects all coins, avoids traps, and escapes through the exit door. The exit starts closed and opens only after the required number of coins has been collected. If the player's HP reaches zero, the game ends with a Game Over state.
 
 ## Controls
 
 - Move: `WASD` or arrow keys
 - Restart: `R`
+- Next level after clearing a level: `N`
+- Quit game: `Q` or `Esc`
 
 ## Download and Play
 
@@ -31,9 +33,12 @@ If Windows shows a security warning for an unsigned student project build, choos
 - HP display
 - Trap damage with cooldown
 - Exit door opens after all coins are collected
+- Five playable dungeon levels
 - You Win state
+- Level Clear state with next-level progression
 - Game Over state
 - Restart current level with `R`
+- Quit with `Q` or `Esc`
 - Basic sound effects for collection, damage, and door/game state feedback
 
 ## Tools Used
@@ -75,6 +80,7 @@ Codex and ChatGPT assisted with:
 - Generating a playable MVP scene
 - Integrating CC0 assets from Kenney and OpenGameArt
 - Adding Tilemap-based dungeon structure
+- Adding five-level progression and quit controls
 - Adding basic sound effect hooks
 - Preparing `.gitignore` and documentation for GitHub upload
 

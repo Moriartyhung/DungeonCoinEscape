@@ -10,11 +10,13 @@ public class GameManager : MonoBehaviour
     [Header("Rules")]
     [SerializeField] private int maxHp = 3;
     [SerializeField] private int requiredCoins;
+    [SerializeField] private string levelName = "Level 1";
 
     [Header("Scene References")]
     [SerializeField] private ExitDoor exitDoor;
     [SerializeField] private Text coinText;
     [SerializeField] private Text hpText;
+    [SerializeField] private Text levelText;
     [SerializeField] private Text messageText;
     [SerializeField] private GameObject endPanel;
 
@@ -28,6 +30,7 @@ public class GameManager : MonoBehaviour
     private int currentHp;
     private int collectedCoins;
     private bool isPlaying = true;
+    private bool canAdvanceLevel;
 
     public bool IsPlaying => isPlaying;
 
@@ -66,10 +69,19 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard != null && keyboard.rKey.wasPressedThisFrame)
+        if (WasKeyPressed(Key.R, KeyCode.R))
         {
             RestartLevel();
+        }
+
+        if (WasKeyPressed(Key.Escape, KeyCode.Escape) || WasKeyPressed(Key.Q, KeyCode.Q))
+        {
+            QuitGame();
+        }
+
+        if (canAdvanceLevel && WasKeyPressed(Key.N, KeyCode.N))
+        {
+            LoadNextLevel();
         }
     }
 
@@ -116,7 +128,16 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        EndGame("You Win!");
+        int nextBuildIndex = SceneManager.GetActiveScene().buildIndex + 1;
+        if (nextBuildIndex < SceneManager.sceneCountInBuildSettings)
+        {
+            canAdvanceLevel = true;
+            EndGame("Level Clear!");
+        }
+        else
+        {
+            EndGame("You Win!");
+        }
     }
 
     private void EndGame(string message)
@@ -131,7 +152,7 @@ public class GameManager : MonoBehaviour
 
         if (messageText != null)
         {
-            messageText.text = message + "\nPress R to restart";
+            messageText.text = message + "\nPress R to restart" + (canAdvanceLevel ? "\nPress N for next level" : "") + "\nPress Q or Esc to quit";
         }
     }
 
@@ -140,8 +161,31 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
+    private void LoadNextLevel()
+    {
+        int nextBuildIndex = SceneManager.GetActiveScene().buildIndex + 1;
+        if (nextBuildIndex < SceneManager.sceneCountInBuildSettings)
+        {
+            SceneManager.LoadScene(nextBuildIndex);
+        }
+    }
+
+    private void QuitGame()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
     private void UpdateUi()
     {
+        if (levelText != null)
+        {
+            levelText.text = levelName;
+        }
+
         if (coinText != null)
         {
             coinText.text = "Coins: " + collectedCoins + " / " + requiredCoins;
@@ -159,5 +203,12 @@ public class GameManager : MonoBehaviour
         {
             audioSource.PlayOneShot(clip);
         }
+    }
+
+    private static bool WasKeyPressed(Key inputSystemKey, KeyCode legacyKey)
+    {
+        Keyboard keyboard = Keyboard.current;
+        bool inputSystemPressed = keyboard != null && keyboard[inputSystemKey].wasPressedThisFrame;
+        return inputSystemPressed || Input.GetKeyDown(legacyKey);
     }
 }

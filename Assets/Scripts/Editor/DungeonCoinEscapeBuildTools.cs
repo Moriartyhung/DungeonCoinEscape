@@ -5,7 +5,15 @@ using UnityEngine;
 
 public static class DungeonCoinEscapeBuildTools
 {
-    private const string ScenePath = "Assets/Scenes/DungeonMVP.unity";
+    private static readonly string[] ScenePaths =
+    {
+        "Assets/Scenes/DungeonLevel1.unity",
+        "Assets/Scenes/DungeonLevel2.unity",
+        "Assets/Scenes/DungeonLevel3.unity",
+        "Assets/Scenes/DungeonLevel4.unity",
+        "Assets/Scenes/DungeonLevel5.unity"
+    };
+
     private const string BuildFolder = "Release/DungeonCoinEscape-Windows";
     private const string BuildExePath = BuildFolder + "/DungeonCoinEscape.exe";
 
@@ -16,7 +24,7 @@ public static class DungeonCoinEscapeBuildTools
 
         BuildPlayerOptions buildOptions = new BuildPlayerOptions
         {
-            scenes = new[] { ScenePath },
+            scenes = ScenePaths,
             locationPathName = BuildExePath,
             target = BuildTarget.StandaloneWindows64,
             options = BuildOptions.None
